@@ -1,0 +1,47 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="forms">
+
+    <form class="op-form" data-category="attr" data-op="asyncGetAttr">
+        <h3>asyncGetAttr</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="attr" data-op="asyncSetAttr">
+        <h3>asyncSetAttr</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>expireTime (초) <input name="expireTime" type="number"></label>
+            <label>maxCount <input name="maxCount" type="number"></label>
+            <label>overflowAction <select name="overflowAction">
+                    <option value="">(변경 없음)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable
+                <select name="readable">
+                    <option value="">(변경 없음)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="attr" data-op="flush">
+        <h3>flush (prefix)</h3>
+        <div class="form-grid">
+            <label>prefix <input name="prefix"></label>
+            <label>delay (초, 선택) <input name="delay" type="number"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+</div>

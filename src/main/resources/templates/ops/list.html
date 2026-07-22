@@ -1,0 +1,104 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="forms">
+
+    <form class="op-form" data-category="list" data-op="asyncLopCreate">
+        <h3>asyncLopCreate</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <div class="value-type-field"></div>
+            <label>expireTime (초, 선택) <input name="expireTime" type="number" min="0" placeholder="미설정 시 기본(0)"></label>
+            <label>maxCount (선택) <input name="maxCount" type="number"></label>
+            <label>overflowAction (선택) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (선택)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="list" data-op="asyncLopInsert">
+        <h3>asyncLopInsert</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>index (-1 = 맨 뒤) <input name="index" type="number" value="-1"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="list" data-op="asyncLopGet">
+        <h3>asyncLopGet</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>조회 방식
+                <select class="range-mode">
+                    <option value="single">단일</option>
+                    <option value="range">범위</option>
+                </select>
+            </label>
+            <label class="mode-single">index <input name="index" type="number" value="0" required></label>
+            <label class="mode-range">from (index) <input name="index" type="number" value="0" required></label>
+            <label class="mode-range">to <input name="to" type="number" required></label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="withDelete" value="true"> withDelete</label>
+            <label class="checkbox-label"><input type="checkbox" name="dropIfEmpty" value="true"> dropIfEmpty</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="list" data-op="asyncLopDelete">
+        <h3>asyncLopDelete</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>삭제 방식
+                <select class="range-mode">
+                    <option value="single">단일</option>
+                    <option value="range">범위</option>
+                </select>
+            </label>
+            <label class="mode-single">index <input name="index" type="number" value="0" required></label>
+            <label class="mode-range">from (index) <input name="index" type="number" value="0" required></label>
+            <label class="mode-range">to <input name="to" type="number" required></label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="dropIfEmpty" value="true"> dropIfEmpty</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+</div>

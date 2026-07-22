@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${client.id} + ' — Arcus API 테스트 콘솔'">client — Arcus API 테스트 콘솔</title>
+    <link rel="stylesheet" th:href="@{/css/arcus-console.css}">
+</head>
+<body th:attr="data-client-id=${client.id}">
+<header class="page-header">
+    <a class="back-link" th:href="@{/}">&larr; 목록</a>
+    <h1 th:text="${client.id}">client-id</h1>
+    <span class="client-summary"
+          th:text="${client.config.zkAddress} + ' / ' + ${client.config.serviceCode}
+                   + (${client.config.frontCacheEnabled} ? ' / front cache' : '')">summary</span>
+</header>
+
+<main class="container">
+    <div class="detail-layout">
+        <div>
+            <div class="global-options panel">
+                <label>타임아웃 (ms)
+                    <input id="global-timeout" type="number" value="1000" min="1">
+                </label>
+            </div>
+
+            <div class="tabs">
+                <button type="button" class="tab-button active" data-tab="kv">Key-Value</button>
+                <button type="button" class="tab-button" data-tab="list">List</button>
+                <button type="button" class="tab-button" data-tab="set">Set</button>
+                <button type="button" class="tab-button" data-tab="map">Map</button>
+                <button type="button" class="tab-button" data-tab="btree">B+Tree</button>
+                <button type="button" class="tab-button" data-tab="attr">Attribute / Flush</button>
+                <button type="button" class="tab-button" data-tab="loadgen">데이터 생성</button>
+            </div>
+
+            <section class="tab-panel active" id="tab-kv" th:insert="~{ops/kv :: forms}"></section>
+            <section class="tab-panel" id="tab-list" th:insert="~{ops/list :: forms}"></section>
+            <section class="tab-panel" id="tab-set" th:insert="~{ops/set :: forms}"></section>
+            <section class="tab-panel" id="tab-map" th:insert="~{ops/map :: forms}"></section>
+            <section class="tab-panel" id="tab-btree" th:insert="~{ops/btree :: forms}"></section>
+            <section class="tab-panel" id="tab-attr" th:insert="~{ops/attr :: forms}"></section>
+            <section class="tab-panel" id="tab-loadgen" th:insert="~{ops/loadgen :: forms}"></section>
+        </div>
+
+        <div class="side-column">
+            <aside class="panel fc-panel" th:if="${client.config.frontCacheEnabled}">
+                <h2>Front Cache
+                    <span class="fc-head-controls">
+                        <span id="fc-updated" class="fc-updated"></span>
+                        <button type="button" id="fc-refresh" class="btn btn-clear">새로고침</button>
+                    </span>
+                </h2>
+                <div id="fc-notice" class="fc-notice"></div>
+                <div id="fc-boxes" class="fc-boxes"></div>
+            </aside>
+
+            <aside class="panel response-panel">
+                <h2>응답
+                    <button type="button" id="clear-results" class="btn btn-clear">지우기</button>
+                </h2>
+                <div id="result-list" class="result-list"></div>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<script th:src="@{/js/value-builder.js(v=2)}"></script>
+<script th:src="@{/js/arcus-console.js}"></script>
+<script th:src="@{/js/null-toggle.js}"></script>
+<script th:src="@{/js/front-cache.js}"></script>
+<script th:src="@{/js/loadgen.js}"></script>
+<script th:src="@{/js/exptime-guard.js(v=1)}"></script>
+<script th:src="@{/js/range-mode.js(v=1)}"></script>
+<script th:src="@{/js/create-attr.js(v=1)}"></script>
+</body>
+</html>

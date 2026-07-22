@@ -1,0 +1,130 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="forms">
+
+    <form class="op-form" data-category="map" data-op="asyncMopCreate">
+        <h3>asyncMopCreate</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <div class="value-type-field"></div>
+            <label>expireTime (초, 선택) <input name="expireTime" type="number" min="0" placeholder="미설정 시 기본(0)"></label>
+            <label>maxCount (선택) <input name="maxCount" type="number"></label>
+            <label>overflowAction (선택) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (선택)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="map" data-op="asyncMopInsert">
+        <h3>asyncMopInsert</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>mkey <input name="mkey"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="map" data-op="asyncMopUpsert">
+        <h3>asyncMopUpsert</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>mkey <input name="mkey"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="map" data-op="asyncMopUpdate">
+        <h3>asyncMopUpdate</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>mkey <input name="mkey"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="map" data-op="asyncMopGet">
+        <h3>asyncMopGet</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>mkey (선택, 쉼표로 여러 개) <input name="mkey" placeholder="비우면 전체 조회"></label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="withDelete" value="true"> withDelete</label>
+            <label class="checkbox-label"><input type="checkbox" name="dropIfEmpty" value="true"> dropIfEmpty</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="map" data-op="asyncMopDelete">
+        <h3>asyncMopDelete</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>mkey (선택) <input name="mkey" placeholder="비우면 전체 삭제"></label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="dropIfEmpty" value="true"> dropIfEmpty</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+</div>

@@ -1,0 +1,372 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="forms">
+    <p class="empty">bkey는 숫자(long) 또는 <code>0x</code> 접두 hex(byte[])로 입력합니다. eflag/filterValue는 hex로 입력합니다.</p>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopCreate">
+        <h3>asyncBopCreate</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <div class="value-type-field"></div>
+            <label>expireTime (초, 선택) <input name="expireTime" type="number" min="0" placeholder="미설정 시 기본(0)"></label>
+            <label>maxCount (선택) <input name="maxCount" type="number"></label>
+            <label>overflowAction (선택) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (선택)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopInsert">
+        <h3>asyncBopInsert</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>eflag (hex, 선택) <input name="eflag" placeholder="0x01"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopUpsert">
+        <h3>asyncBopUpsert</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>eflag (hex, 선택) <input name="eflag" placeholder="0x01"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopInsertAndGetTrimmed">
+        <h3>asyncBopInsertAndGetTrimmed</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>eflag (hex, 선택) <input name="eflag" placeholder="0x01"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopUpsertAndGetTrimmed">
+        <h3>asyncBopUpsertAndGetTrimmed</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>eflag (hex, 선택) <input name="eflag" placeholder="0x01"></label>
+            <div class="value-field" data-required="true"></div>
+            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
+            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowAction (생성 시) <select name="overflowAction">
+                    <option value="">(기본)</option>
+                    <option value="error">error</option>
+                    <option value="head_trim">head_trim</option>
+                    <option value="tail_trim">tail_trim</option>
+                    <option value="smallest_trim">smallest_trim</option>
+                    <option value="largest_trim">largest_trim</option>
+                    <option value="smallest_silent_trim">smallest_silent_trim</option>
+                    <option value="largest_silent_trim">largest_silent_trim</option>
+                </select></label>
+            <label>readable (생성 시)
+                <select name="readable">
+                    <option value="">(기본)</option>
+                    <option value="true">true</option>
+                    <option value="false">false</option>
+                </select>
+            </label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopUpdate">
+        <h3>asyncBopUpdate</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>eflag (hex, 선택 — 입력 시 교체) <input name="eflag" placeholder="0x01"></label>
+            <div class="value-field"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopIncr">
+        <h3>asyncBopIncr</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>by <input name="by" type="number" value="1" required></label>
+            <label>initial (없을 때 초기값, 선택) <input name="initial" type="number"></label>
+            <label>eflag (hex, initial과 함께) <input name="eflag" placeholder="0x01"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopDecr">
+        <h3>asyncBopDecr</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>by <input name="by" type="number" value="1" required></label>
+            <label>initial (없을 때 초기값, 선택) <input name="initial" type="number"></label>
+            <label>eflag (hex, initial과 함께) <input name="eflag" placeholder="0x01"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopGet">
+        <h3>asyncBopGet</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>조회 방식
+                <select class="range-mode">
+                    <option value="single">단일</option>
+                    <option value="range">범위</option>
+                </select>
+            </label>
+            <label class="mode-single">bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label class="mode-range">from <input name="from" required></label>
+            <label class="mode-range">to <input name="to" required></label>
+            <label class="mode-range">offset <input name="offset" type="number" value="0"></label>
+            <label class="mode-range">count <input name="count" type="number" value="50"></label>
+            <label>filterOperand
+                <select name="filterOperand">
+                    <option value="">(필터 없음)</option>
+                    <option value="Equal">Equal</option>
+                    <option value="NotEqual">NotEqual</option>
+                    <option value="LessThan">LessThan</option>
+                    <option value="LessOrEqual">LessOrEqual</option>
+                    <option value="GreaterThan">GreaterThan</option>
+                    <option value="GreaterOrEqual">GreaterOrEqual</option>
+                </select>
+            </label>
+            <label>filterValue (hex) <input name="filterValue" placeholder="0x01"></label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="withDelete" value="true"> withDelete</label>
+            <label class="checkbox-label"><input type="checkbox" name="dropIfEmpty" value="true"> dropIfEmpty</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopGetItemCount">
+        <h3>asyncBopGetItemCount</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>from <input name="from" required></label>
+            <label>to <input name="to" required></label>
+            <label>filterOperand
+                <select name="filterOperand">
+                    <option value="">(필터 없음)</option>
+                    <option value="Equal">Equal</option>
+                    <option value="NotEqual">NotEqual</option>
+                    <option value="LessThan">LessThan</option>
+                    <option value="LessOrEqual">LessOrEqual</option>
+                    <option value="GreaterThan">GreaterThan</option>
+                    <option value="GreaterOrEqual">GreaterOrEqual</option>
+                </select>
+            </label>
+            <label>filterValue (hex) <input name="filterValue" placeholder="0x01"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopGetBulk">
+        <h3>asyncBopGetBulk</h3>
+        <div class="form-grid">
+            <label>keys (쉼표 구분) <input name="keys" placeholder="k1,k2,k3"></label>
+            <label>from <input name="from" required></label>
+            <label>to <input name="to" required></label>
+            <label>offset <input name="offset" type="number" value="0"></label>
+            <label>count <input name="count" type="number" value="50"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopSortMergeGet">
+        <h3>asyncBopSortMergeGet</h3>
+        <div class="form-grid">
+            <label>keys (쉼표 구분) <input name="keys" placeholder="k1,k2,k3"></label>
+            <label>from <input name="from" required></label>
+            <label>to <input name="to" required></label>
+            <label>count <input name="count" type="number" value="50"></label>
+            <label>smgetMode
+                <select name="smgetMode">
+                    <option value="DUPLICATE">DUPLICATE</option>
+                    <option value="UNIQUE">UNIQUE</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopFindPosition">
+        <h3>asyncBopFindPosition</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>order
+                <select name="order">
+                    <option value="ASC">ASC</option>
+                    <option value="DESC">DESC</option>
+                </select>
+            </label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopGetByPosition">
+        <h3>asyncBopGetByPosition</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>order
+                <select name="order">
+                    <option value="ASC">ASC</option>
+                    <option value="DESC">DESC</option>
+                </select>
+            </label>
+            <label>조회 방식
+                <select class="range-mode">
+                    <option value="single">단일</option>
+                    <option value="range">범위</option>
+                </select>
+            </label>
+            <label class="mode-single">position <input name="position" type="number" value="0" required></label>
+            <label class="mode-range">from (position) <input name="position" type="number" value="0" required></label>
+            <label class="mode-range">to <input name="to" type="number" required></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopFindPositionWithGet">
+        <h3>asyncBopFindPositionWithGet</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label>order
+                <select name="order">
+                    <option value="ASC">ASC</option>
+                    <option value="DESC">DESC</option>
+                </select>
+            </label>
+            <label>count (양쪽 개수) <input name="count" type="number" value="10"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="btree" data-op="asyncBopDelete">
+        <h3>asyncBopDelete</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>삭제 방식
+                <select class="range-mode">
+                    <option value="single">단일</option>
+                    <option value="range">범위</option>
+                </select>
+            </label>
+            <label class="mode-single">bkey <input name="bkey" placeholder="1 또는 0x0A" required></label>
+            <label class="mode-range">from <input name="from" required></label>
+            <label class="mode-range">to <input name="to" required></label>
+            <label class="mode-range">count (0 = 전체) <input name="count" type="number" value="0"></label>
+            <label>filterOperand
+                <select name="filterOperand">
+                    <option value="">(필터 없음)</option>
+                    <option value="Equal">Equal</option>
+                    <option value="NotEqual">NotEqual</option>
+                    <option value="LessThan">LessThan</option>
+                    <option value="LessOrEqual">LessOrEqual</option>
+                    <option value="GreaterThan">GreaterThan</option>
+                    <option value="GreaterOrEqual">GreaterOrEqual</option>
+                </select>
+            </label>
+            <label>filterValue (hex) <input name="filterValue" placeholder="0x01"></label>
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="dropIfEmpty" value="true"> dropIfEmpty</label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+</div>

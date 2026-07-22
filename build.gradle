@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.7'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.jam2in'
+version = '0.0.1-SNAPSHOT'
+description = 'arcus-api-demo'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(26)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    // Track the develop branch of github.com/naver/arcus-java-client via JitPack
+    // (branch builds are published as "<branch>-SNAPSHOT").
+    implementation 'com.github.naver:arcus-java-client:develop-SNAPSHOT'
+    // arcus front cache is backed by ehcache (runtime, transitive); needed at compile time
+    // only to iterate LocalCacheManager's org.ehcache.Cache with typed entries.
+    compileOnly 'org.ehcache:ehcache:3.11.1'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+configurations.all {
+    // develop-SNAPSHOT is a changing module; disable caching so the latest
+    // develop build is fetched instead of a stale snapshot (default TTL 24h).
+    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

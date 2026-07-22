@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arcus API 테스트 콘솔</title>
+    <link rel="stylesheet" th:href="@{/css/arcus-console.css(v=2)}">
+</head>
+<body>
+<header class="page-header">
+    <h1>Arcus API 테스트 콘솔</h1>
+</header>
+
+<main class="container">
+    <div th:if="${message}" class="flash flash-ok" th:text="${message}"></div>
+    <div th:if="${error}" class="flash flash-error" th:text="${error}"></div>
+
+    <section class="panel">
+        <form th:action="@{/clients}" th:object="${config}" method="post" class="create-form">
+            <div class="panel-title-row">
+                <h2>클라이언트 풀 생성</h2>
+                <span class="name-edit">
+                    <input type="text" id="client-name" th:field="*{name}" placeholder="brave-otter-a3"
+                           pattern="[A-Za-z0-9._-]{1,64}" required readonly class="name-plain"
+                           aria-label="클라이언트 이름" size="16">
+                    <button type="button" id="edit-name" class="btn-icon" title="이름 수정"
+                            aria-label="이름 수정">✎</button>
+                </span>
+            </div>
+            <div class="form-grid">
+                <label>ZooKeeper 주소
+                    <input type="text" th:field="*{zkAddress}" placeholder="127.0.0.1:2181" required>
+                </label>
+                <label>서비스 코드
+                    <input type="text" th:field="*{serviceCode}" placeholder="test" required>
+                </label>
+                <label>SASL 인증
+                    <select th:field="*{saslMechanism}">
+                        <option value="SCRAM-SHA-256">SCRAM-SHA-256</option>
+                        <option value="NONE">사용 안 함</option>
+                    </select>
+                </label>
+                <label>아이디
+                    <input type="text" th:field="*{username}" placeholder="username">
+                </label>
+                <label>비밀번호
+                    <input type="password" th:field="*{password}" placeholder="password">
+                </label>
+                <label>풀 크기
+                    <input type="number" th:field="*{poolSize}" min="1">
+                </label>
+            </div>
+            <fieldset class="front-cache">
+                <legend>
+                    <label class="checkbox-label">
+                        <input type="checkbox" th:field="*{frontCacheEnabled}"> Front Cache 사용
+                    </label>
+                </legend>
+                <div class="form-grid">
+                    <label>최대 엘리먼트 수
+                        <input type="number" th:field="*{frontCacheMaxElements}" min="1">
+                    </label>
+                    <label>만료 시간 (초)
+                        <input type="number" th:field="*{frontCacheExpireTime}" min="1">
+                    </label>
+                </div>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">생성</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>생성된 클라이언트</h2>
+        <p th:if="${clients.isEmpty()}" class="empty">아직 생성된 클라이언트가 없습니다.</p>
+        <div class="client-cards">
+            <div class="client-card" th:each="c : ${clients}">
+                <div class="client-card-head">
+                    <a class="client-id" th:href="@{/clients/{id}(id=${c.id})}" th:text="${c.id}">id</a>
+                    <span class="badge" th:if="${c.config.frontCacheEnabled}">front cache</span>
+                </div>
+                <dl class="client-meta">
+                    <dt>ZooKeeper</dt><dd th:text="${c.config.zkAddress}">zk</dd>
+                    <dt>서비스 코드</dt><dd th:text="${c.config.serviceCode}">svc</dd>
+                    <dt>SASL</dt>
+                    <dd th:text="${c.config.saslMechanism == 'NONE' ? '사용 안 함' : c.config.saslMechanism + ' / ' + c.config.username}">auth</dd>
+                    <dt>풀 크기</dt><dd th:text="${c.config.poolSize}">4</dd>
+                    <dt>생성 시각</dt><dd th:text="${c.createdAt}">t</dd>
+                </dl>
+                <div class="client-card-actions">
+                    <a class="btn btn-primary" th:href="@{/clients/{id}(id=${c.id})}">API 테스트</a>
+                    <form th:action="@{/clients/{id}/delete(id=${c.id})}" method="post"
+                          onsubmit="return confirm('이 클라이언트를 삭제(shutdown)할까요?');">
+                        <button type="submit" class="btn btn-danger">삭제</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<script th:src="@{/js/client-create.js(v=2)}"></script>
+</body>
+</html>

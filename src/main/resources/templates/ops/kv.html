@@ -1,0 +1,148 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="forms">
+
+    <form class="op-form" data-category="kv" data-op="set">
+        <h3>set</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>exptime (초) <input name="exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="add">
+        <h3>add</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>exptime (초) <input name="exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="replace">
+        <h3>replace</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>exptime (초) <input name="exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="prepend">
+        <h3>prepend</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="append">
+        <h3>append</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncStoreBulk">
+        <h3>asyncStoreBulk</h3>
+        <div class="form-grid">
+            <label>storeType
+                <select name="storeType">
+                    <option value="set">set</option>
+                    <option value="add">add</option>
+                    <option value="replace">replace</option>
+                </select>
+            </label>
+            <label>keys (쉼표 구분) <input name="keys" placeholder="k1,k2,k3"></label>
+            <label>exptime (초) <input name="exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
+            <div class="value-field" data-required="true"></div>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncGet">
+        <h3>asyncGet</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncGetBulk">
+        <h3>asyncGetBulk</h3>
+        <div class="form-grid">
+            <label>keys (쉼표 구분) <input name="keys" placeholder="k1,k2,k3"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncGets">
+        <h3>asyncGets (CAS)</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncGetsBulk">
+        <h3>asyncGetsBulk (CAS)</h3>
+        <div class="form-grid">
+            <label>keys (쉼표 구분) <input name="keys" placeholder="k1,k2,k3"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncIncr">
+        <h3>asyncIncr</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>by <input name="by" type="number" value="1" required></label>
+            <label>default (없을 때 초기값, 선택) <input name="default" type="number"></label>
+            <label>exptime (초, default와 함께) <input name="exptime" type="number"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncDecr">
+        <h3>asyncDecr</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>by <input name="by" type="number" value="1" required></label>
+            <label>default (없을 때 초기값, 선택) <input name="default" type="number"></label>
+            <label>exptime (초, default와 함께) <input name="exptime" type="number"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="delete">
+        <h3>delete</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="touch">
+        <h3>touch</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>exptime (초) <input name="exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+    <form class="op-form" data-category="kv" data-op="asyncGetAndTouch">
+        <h3>asyncGetAndTouch</h3>
+        <div class="form-grid">
+            <label>key <input name="key"></label>
+            <label>exptime (초) <input name="exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
+        </div>
+        <button type="submit" class="btn btn-run">실행</button>
+    </form>
+
+</div>
