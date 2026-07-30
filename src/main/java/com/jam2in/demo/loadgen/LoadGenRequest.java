@@ -22,6 +22,11 @@ public class LoadGenRequest {
     private long opTimeoutMs = 5000L;
     /** Max in-flight async futures kept per type while generating. */
     private int concurrency = 32;
+    /**
+     * When > 0, the whole generation cycle repeats (overwriting the same keys)
+     * until this many seconds elapse. 0 means run a single cycle and finish.
+     */
+    private long durationSeconds = 0L;
 
     private TypeSpec kv = TypeSpec.of(true, 7000, 0, 1024);
     private TypeSpec list = TypeSpec.of(true, 7000, 200, 1024);

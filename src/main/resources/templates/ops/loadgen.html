@@ -61,6 +61,7 @@
             <label>exptime (초) <input id="lg-exptime" type="number" value="0" required min="0" class="exptime-guard"></label>
             <label>op 타임아웃 (ms) <input id="lg-op-timeout" type="number" value="5000" min="1"></label>
             <label>동시성 (in-flight) <input id="lg-concurrency" type="number" value="32" min="1"></label>
+            <label>지속 시간 (초, 0=1회) <input id="lg-duration" type="number" value="0" min="0"></label>
         </div>
 
         <div class="loadgen-estimate">예상 총 용량: <span id="lg-estimate">—</span></div>

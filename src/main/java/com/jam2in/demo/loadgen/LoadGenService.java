@@ -88,7 +88,8 @@ public class LoadGenService {
             progresses.add(new TypeProgress(ns.type(), ns.spec().getKeyCount(), targetElements));
         }
 
-        LoadGenJob job = new LoadGenJob(UUID.randomUUID().toString(), clientId, progresses);
+        LoadGenJob job = new LoadGenJob(UUID.randomUUID().toString(), clientId, progresses,
+                request.getDurationSeconds());
         jobs.put(clientId, job);
         executor.submit(() -> run(job, client.getPool(), request, specs, progresses));
         return job;
@@ -97,14 +98,21 @@ public class LoadGenService {
     private void run(LoadGenJob job, ArcusClientPool pool, LoadGenRequest request,
                      List<NamedSpec> specs, List<TypeProgress> progresses) {
         try {
-            for (int i = 0; i < specs.size(); i++) {
-                if (job.isCancelRequested()) {
-                    break;
+            do {
+                for (int i = 0; i < specs.size(); i++) {
+                    if (job.shouldStop()) {
+                        break;
+                    }
+                    NamedSpec ns = specs.get(i);
+                    TypeProgress progress = progresses.get(i);
+                    generateType(job, pool, request, ns.type(), ns.spec(), progress);
                 }
-                NamedSpec ns = specs.get(i);
-                TypeProgress progress = progresses.get(i);
-                generateType(job, pool, request, ns.type(), ns.spec(), progress);
-            }
+                // In repeat mode, start another cycle unless we're out of time or cancelled.
+                if (job.isRepeating() && !job.shouldStop()) {
+                    job.beginNextCycle();
+                }
+            } while (job.isRepeating() && !job.shouldStop());
+
             if (job.isCancelRequested()) {
                 job.finish(LoadGenJob.Status.CANCELLED, "cancelled by user");
             } else {
@@ -125,7 +133,7 @@ public class LoadGenService {
         Deque<InFlight> inFlight = new ArrayDeque<>();
 
         for (int i = 0; i < spec.getKeyCount(); i++) {
-            if (job.isCancelRequested()) {
+            if (job.shouldStop()) {
                 break;
             }
             String key = request.getKeyPrefix() + ":" + type + ":" + i;

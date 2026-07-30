@@ -10,7 +10,7 @@ description = 'arcus-api-demo'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(26)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 
@@ -27,7 +27,6 @@ dependencies {
     implementation 'com.github.naver:arcus-java-client:develop-SNAPSHOT'
     // arcus front cache is backed by ehcache (runtime, transitive); needed at compile time
     // only to iterate LocalCacheManager's org.ehcache.Cache with typed entries.
-    compileOnly 'org.ehcache:ehcache:3.11.1'
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-thymeleaf-test'

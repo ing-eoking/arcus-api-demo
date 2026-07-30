@@ -22,14 +22,25 @@ public class LoadGenJob {
     private final List<TypeProgress> types;
     private final AtomicBoolean cancelRequested = new AtomicBoolean(false);
 
+    /** Total repeat duration in seconds; 0 for a single cycle. */
+    private final long durationSeconds;
+    /** Absolute stop time for repeat mode, or null for a single cycle. */
+    private final Instant deadline;
+    /** 1-based index of the cycle currently generating (or last generated). */
+    private final AtomicLong cycle = new AtomicLong(1);
+
     private volatile Status status = Status.RUNNING;
     private volatile Instant finishedAt;
     private volatile String message;
 
-    public LoadGenJob(String jobId, String clientId, List<TypeProgress> types) {
+    public LoadGenJob(String jobId, String clientId, List<TypeProgress> types, long durationSeconds) {
         this.jobId = jobId;
         this.clientId = clientId;
         this.types = types;
+        this.durationSeconds = Math.max(0, durationSeconds);
+        this.deadline = this.durationSeconds > 0
+                ? startedAt.plusSeconds(this.durationSeconds)
+                : null;
     }
 
     public void requestCancel() {
@@ -38,6 +49,26 @@ public class LoadGenJob {
 
     public boolean isCancelRequested() {
         return cancelRequested.get();
+    }
+
+    /** True once the job should stop generating: cancelled or past its deadline. */
+    public boolean shouldStop() {
+        return isCancelRequested() || (deadline != null && Instant.now().isAfter(deadline));
+    }
+
+    /** True when this job repeats cycles for a fixed duration. */
+    public boolean isRepeating() {
+        return deadline != null;
+    }
+
+    public long getCycle() {
+        return cycle.get();
+    }
+
+    /** Advances to the next cycle and resets per-type progress counters. */
+    public void beginNextCycle() {
+        cycle.incrementAndGet();
+        types.forEach(TypeProgress::reset);
     }
 
     public void finish(Status status, String message) {
@@ -76,6 +107,13 @@ public class LoadGenJob {
 
         void addErrors(long n) {
             errors.addAndGet(n);
+        }
+
+        /** Clears running totals so the next cycle counts from zero. */
+        void reset() {
+            doneKeys.set(0);
+            doneElements.set(0);
+            errors.set(0);
         }
     }
 }

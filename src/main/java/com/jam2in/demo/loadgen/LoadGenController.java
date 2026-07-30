@@ -52,20 +52,23 @@ public class LoadGenController {
 
     /** JSON snapshot returned to the polling UI. */
     public record JobView(String status, String jobId, String message,
-                          Instant startedAt, Instant finishedAt, List<TypeView> types) {
+                          Instant startedAt, Instant finishedAt,
+                          long durationSeconds, long cycle, Instant deadline,
+                          List<TypeView> types) {
 
         static JobView none() {
-            return new JobView("NONE", null, null, null, null, List.of());
+            return new JobView("NONE", null, null, null, null, 0, 0, null, List.of());
         }
 
         static JobView error(String message) {
-            return new JobView("ERROR", null, message, null, null, List.of());
+            return new JobView("ERROR", null, message, null, null, 0, 0, null, List.of());
         }
 
         static JobView of(LoadGenJob job) {
             List<TypeView> views = job.getTypes().stream().map(TypeView::of).toList();
             return new JobView(job.getStatus().name(), job.getJobId(), job.getMessage(),
-                    job.getStartedAt(), job.getFinishedAt(), views);
+                    job.getStartedAt(), job.getFinishedAt(),
+                    job.getDurationSeconds(), job.getCycle(), job.getDeadline(), views);
         }
     }
 

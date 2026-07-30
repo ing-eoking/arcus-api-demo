@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         params.set('exptime', document.getElementById('lg-exptime').value || '0');
         params.set('opTimeoutMs', document.getElementById('lg-op-timeout').value || '5000');
         params.set('concurrency', document.getElementById('lg-concurrency').value || '32');
+        params.set('durationSeconds', document.getElementById('lg-duration').value || '0');
         for (const type of TYPES) {
             const r = rowInputs(type);
             params.set(`${type}.enabled`, r.enabled.checked ? 'true' : 'false');
@@ -128,9 +129,25 @@ document.addEventListener('DOMContentLoaded', () => {
             progressEl.innerHTML = '';
             return;
         }
-        statusEl.textContent = statusLabel(view.status) + (view.message ? ' — ' + view.message : '');
+        let status = statusLabel(view.status);
+        if (view.durationSeconds > 0) {
+            status += ` · 사이클 ${view.cycle}`;
+            if (running && view.deadline) {
+                const remainMs = new Date(view.deadline).getTime() - Date.now();
+                status += ` · 남은 시간 ${formatDuration(remainMs)}`;
+            }
+        }
+        if (view.message) status += ' — ' + view.message;
+        statusEl.textContent = status;
         progressEl.innerHTML = '';
         (view.types || []).forEach(t => progressEl.appendChild(typeBar(t)));
+    }
+
+    function formatDuration(ms) {
+        const total = Math.max(0, Math.round(ms / 1000));
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function statusLabel(status) {
