@@ -1,13 +1,15 @@
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="forms">
 
-    <form class="op-form" data-category="set" data-op="asyncSopCreate">
-        <h3>asyncSopCreate</h3>
+    <h4 class="op-group">Creation 명령</h4>
+
+    <form class="op-form" data-category="set" data-op="sopCreate">
+        <h3>sop create</h3>
         <div class="form-grid">
             <label>key <input name="key"></label>
             <div class="value-type-field"></div>
-            <label>expireTime (초, 선택) <input name="expireTime" type="number" min="0" placeholder="미설정 시 기본(0)"></label>
-            <label>maxCount (선택) <input name="maxCount" type="number"></label>
-            <label>overflowAction (선택) <select name="overflowAction">
+            <label>expiretime (초) <input name="expireTime" type="number" value="0" required></label>
+            <label>maxcount (선택) <input name="maxCount" type="number"></label>
+            <label>overflowaction (선택) <select name="overflowAction">
                     <option value="">(기본)</option>
                     <option value="error">error</option>
                     <option value="head_trim">head_trim</option>
@@ -17,25 +19,26 @@
                     <option value="smallest_silent_trim">smallest_silent_trim</option>
                     <option value="largest_silent_trim">largest_silent_trim</option>
                 </select></label>
-            <label>readable (선택)
-                <select name="readable">
-                    <option value="">(기본)</option>
-                    <option value="true">true</option>
-                    <option value="false">false</option>
-                </select>
-            </label>
+            <label class="checkbox-label"><input type="checkbox" name="unreadable" value="true"> unreadable</label>
         </div>
         <button type="submit" class="btn btn-run">실행</button>
     </form>
 
-    <form class="op-form" data-category="set" data-op="asyncSopInsert">
-        <h3>asyncSopInsert</h3>
+    <h4 class="op-group">Storage 명령</h4>
+
+    <form class="op-form" data-category="set" data-op="sopInsert">
+        <h3>sop insert</h3>
         <div class="form-grid">
             <label>key <input name="key"></label>
             <div class="value-field" data-required="true"></div>
-            <label>expireTime (초, 생성 시) <input name="expireTime" type="number"></label>
-            <label>maxCount (생성 시) <input name="maxCount" type="number"></label>
-            <label>overflowAction (생성 시) <select name="overflowAction">
+        </div>
+        <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> create</label>
+        </div>
+        <div class="form-grid">
+            <label>expiretime (초, 생성 시) <input name="expireTime" type="number" value="0" required></label>
+            <label>maxcount (생성 시) <input name="maxCount" type="number"></label>
+            <label>overflowaction (생성 시) <select name="overflowAction">
                     <option value="">(기본)</option>
                     <option value="error">error</option>
                     <option value="head_trim">head_trim</option>
@@ -45,22 +48,15 @@
                     <option value="smallest_silent_trim">smallest_silent_trim</option>
                     <option value="largest_silent_trim">largest_silent_trim</option>
                 </select></label>
-            <label>readable (생성 시)
-                <select name="readable">
-                    <option value="">(기본)</option>
-                    <option value="true">true</option>
-                    <option value="false">false</option>
-                </select>
-            </label>
-        </div>
-        <div class="checkbox-row">
-            <label class="checkbox-label"><input type="checkbox" name="createIfMissing" value="true"> 없으면 생성</label>
+            <label class="checkbox-label"><input type="checkbox" name="unreadable" value="true"> unreadable</label>
         </div>
         <button type="submit" class="btn btn-run">실행</button>
     </form>
 
-    <form class="op-form" data-category="set" data-op="asyncSopGet">
-        <h3>asyncSopGet</h3>
+    <h4 class="op-group">Retrieval 명령</h4>
+
+    <form class="op-form" data-category="set" data-op="sopGet">
+        <h3>sop get</h3>
         <div class="form-grid">
             <label>key <input name="key"></label>
             <label>count <input name="count" type="number" value="100"></label>
@@ -72,8 +68,8 @@
         <button type="submit" class="btn btn-run">실행</button>
     </form>
 
-    <form class="op-form" data-category="set" data-op="asyncSopExist">
-        <h3>asyncSopExist</h3>
+    <form class="op-form" data-category="set" data-op="sopExist">
+        <h3>sop exist</h3>
         <div class="form-grid">
             <label>key <input name="key"></label>
             <div class="value-field" data-required="true"></div>
@@ -81,8 +77,10 @@
         <button type="submit" class="btn btn-run">실행</button>
     </form>
 
-    <form class="op-form" data-category="set" data-op="asyncSopDelete">
-        <h3>asyncSopDelete</h3>
+    <h4 class="op-group">Deletion 명령</h4>
+
+    <form class="op-form" data-category="set" data-op="sopDelete">
+        <h3>sop delete</h3>
         <div class="form-grid">
             <label>key <input name="key"></label>
             <div class="value-field" data-required="true"></div>

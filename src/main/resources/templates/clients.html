@@ -46,25 +46,7 @@
                 <label>비밀번호
                     <input type="password" th:field="*{password}" placeholder="password">
                 </label>
-                <label>풀 크기
-                    <input type="number" th:field="*{poolSize}" min="1">
-                </label>
             </div>
-            <fieldset class="front-cache">
-                <legend>
-                    <label class="checkbox-label">
-                        <input type="checkbox" th:field="*{frontCacheEnabled}"> Front Cache 사용
-                    </label>
-                </legend>
-                <div class="form-grid">
-                    <label>최대 엘리먼트 수
-                        <input type="number" th:field="*{frontCacheMaxElements}" min="1">
-                    </label>
-                    <label>만료 시간 (초)
-                        <input type="number" th:field="*{frontCacheExpireTime}" min="1">
-                    </label>
-                </div>
-            </fieldset>
             <button type="submit" class="btn btn-primary">생성</button>
         </form>
     </section>
@@ -76,14 +58,12 @@
             <div class="client-card" th:each="c : ${clients}">
                 <div class="client-card-head">
                     <a class="client-id" th:href="@{/clients/{id}(id=${c.id})}" th:text="${c.id}">id</a>
-                    <span class="badge" th:if="${c.config.frontCacheEnabled}">front cache</span>
                 </div>
                 <dl class="client-meta">
                     <dt>ZooKeeper</dt><dd th:text="${c.config.zkAddress}">zk</dd>
                     <dt>서비스 코드</dt><dd th:text="${c.config.serviceCode}">svc</dd>
                     <dt>SASL</dt>
                     <dd th:text="${c.config.saslMechanism == 'NONE' ? '사용 안 함' : c.config.saslMechanism + ' / ' + c.config.username}">auth</dd>
-                    <dt>풀 크기</dt><dd th:text="${c.config.poolSize}">4</dd>
                     <dt>생성 시각</dt><dd th:text="${c.createdAt}">t</dd>
                 </dl>
                 <div class="client-card-actions">
@@ -97,6 +77,6 @@
         </div>
     </section>
 </main>
-<script th:src="@{/js/client-create.js(v=2)}"></script>
+<script th:src="@{/js/client-create.js(v=3)}"></script>
 </body>
 </html>

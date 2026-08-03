@@ -18,12 +18,12 @@ public class ListOperations {
 
     public OperationResult execute(ArcusClientPool pool, String op, Params p) {
         return switch (op) {
-            case "asyncLopCreate" -> runner.run(op, p, () ->
+            case "lopCreate" -> runner.run(op, p, () ->
                     pool.asyncLopCreate(p.reqKey("key"), ArcusParams.valueType(p), ArcusParams.attributes(p)));
-            case "asyncLopInsert" -> runner.run(op, p, () ->
+            case "lopInsert" -> runner.run(op, p, () ->
                     pool.asyncLopInsert(p.reqKey("key"), p.optInt("index", -1), valueCodec.parse(p),
                             ArcusParams.attributesForCreate(p)));
-            case "asyncLopGet" -> runner.run(op, p, () -> {
+            case "lopGet" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 int index = p.reqInt("index");
                 Integer to = p.optInt("to", null);
@@ -32,7 +32,7 @@ public class ListOperations {
                 return to != null ? pool.asyncLopGet(key, index, to, withDelete, dropIfEmpty)
                                   : pool.asyncLopGet(key, index, withDelete, dropIfEmpty);
             });
-            case "asyncLopDelete" -> runner.run(op, p, () -> {
+            case "lopDelete" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 int index = p.reqInt("index");
                 Integer to = p.optInt("to", null);

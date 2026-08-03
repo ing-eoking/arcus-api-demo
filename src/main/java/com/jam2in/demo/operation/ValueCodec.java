@@ -34,9 +34,6 @@ public class ValueCodec {
     }
 
     private Object parse(Params p, boolean required) {
-        if (p.isNull("value")) {
-            return null;
-        }
         if (!p.present("value")) {
             if (required) {
                 throw new ParamException("required parameter missing: 'value'");

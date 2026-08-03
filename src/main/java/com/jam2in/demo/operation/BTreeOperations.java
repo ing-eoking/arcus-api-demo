@@ -23,15 +23,13 @@ public class BTreeOperations {
 
     public OperationResult execute(ArcusClientPool pool, String op, Params p) {
         return switch (op) {
-            case "asyncBopCreate" -> runner.run(op, p, () ->
+            case "bopCreate" -> runner.run(op, p, () ->
                     pool.asyncBopCreate(p.reqKey("key"), ArcusParams.valueType(p), ArcusParams.attributes(p)));
-            case "asyncBopInsert" -> runner.run(op, p, () -> store(pool, p, StoreKind.INSERT));
-            case "asyncBopUpsert" -> runner.run(op, p, () -> store(pool, p, StoreKind.UPSERT));
-            case "asyncBopInsertAndGetTrimmed" ->
-                    runner.run(op, p, () -> store(pool, p, StoreKind.INSERT_AND_GET_TRIMMED));
-            case "asyncBopUpsertAndGetTrimmed" ->
-                    runner.run(op, p, () -> store(pool, p, StoreKind.UPSERT_AND_GET_TRIMMED));
-            case "asyncBopUpdate" -> runner.run(op, p, () -> {
+            case "bopInsert" -> runner.run(op, p, () -> store(pool, p,
+                    p.optBoolean("getrim", false) ? StoreKind.INSERT_AND_GET_TRIMMED : StoreKind.INSERT));
+            case "bopUpsert" -> runner.run(op, p, () -> store(pool, p,
+                    p.optBoolean("getrim", false) ? StoreKind.UPSERT_AND_GET_TRIMMED : StoreKind.UPSERT));
+            case "bopUpdate" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 Object bkey = p.reqBkey("bkey");
                 ElementFlagUpdate update = ArcusParams.flagUpdate(p);
@@ -39,9 +37,9 @@ public class BTreeOperations {
                 return bkey instanceof byte[] b ? pool.asyncBopUpdate(key, b, update, value)
                                                 : pool.asyncBopUpdate(key, (Long) bkey, update, value);
             });
-            case "asyncBopIncr" -> incrDecr(pool, op, p, true);
-            case "asyncBopDecr" -> incrDecr(pool, op, p, false);
-            case "asyncBopGet" -> runner.run(op, p, () -> {
+            case "bopIncr" -> incrDecr(pool, op, p, true);
+            case "bopDecr" -> incrDecr(pool, op, p, false);
+            case "bopGet" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 ElementFlagFilter filter = ArcusParams.filter(p);
                 boolean withDelete = p.optBoolean("withDelete", false);
@@ -61,7 +59,7 @@ public class BTreeOperations {
                         : pool.asyncBopGet(key, range.fromLong(), range.toLong(), filter, offset, count,
                                 withDelete, dropIfEmpty);
             });
-            case "asyncBopGetItemCount" -> runner.run(op, p, () -> {
+            case "bopCount" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 BkeyRange range = range(p);
                 ElementFlagFilter filter = ArcusParams.filter(p);
@@ -69,8 +67,8 @@ public class BTreeOperations {
                         ? pool.asyncBopGetItemCount(key, range.fromBytes(), range.toBytes(), filter)
                         : pool.asyncBopGetItemCount(key, range.fromLong(), range.toLong(), filter);
             });
-            case "asyncBopGetBulk" -> runner.run(op, p, () -> {
-                List<String> keys = p.reqRawList("keys");
+            case "bopMget" -> runner.run(op, p, () -> {
+                List<String> keys = p.reqRawSpaceList("keys");
                 BkeyRange range = range(p);
                 ElementFlagFilter filter = ArcusParams.filter(p);
                 int offset = p.optInt("offset", 0);
@@ -79,8 +77,8 @@ public class BTreeOperations {
                         ? pool.asyncBopGetBulk(keys, range.fromBytes(), range.toBytes(), filter, offset, count)
                         : pool.asyncBopGetBulk(keys, range.fromLong(), range.toLong(), filter, offset, count);
             });
-            case "asyncBopSortMergeGet" -> runner.run(op, p, () -> {
-                List<String> keys = p.reqRawList("keys");
+            case "bopSmget" -> runner.run(op, p, () -> {
+                List<String> keys = p.reqRawSpaceList("keys");
                 BkeyRange range = range(p);
                 ElementFlagFilter filter = ArcusParams.filter(p);
                 int count = p.optInt("count", 50);
@@ -90,14 +88,14 @@ public class BTreeOperations {
                         : pool.asyncBopSortMergeGet(keys, range.fromLong(), range.toLong(), filter, count,
                                 ArcusParams.smgetUnique(p));
             });
-            case "asyncBopFindPosition" -> runner.run(op, p, () -> {
+            case "bopPosition" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 Object bkey = p.reqBkey("bkey");
                 BTreeOrder order = ArcusParams.order(p);
                 return bkey instanceof byte[] b ? pool.asyncBopFindPosition(key, b, order)
                                                 : pool.asyncBopFindPosition(key, (Long) bkey, order);
             });
-            case "asyncBopGetByPosition" -> runner.run(op, p, () -> {
+            case "bopGbp" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 BTreeOrder order = ArcusParams.order(p);
                 int pos = p.reqInt("position");
@@ -105,7 +103,7 @@ public class BTreeOperations {
                 return to != null ? pool.asyncBopGetByPosition(key, order, pos, to)
                                   : pool.asyncBopGetByPosition(key, order, pos);
             });
-            case "asyncBopFindPositionWithGet" -> runner.run(op, p, () -> {
+            case "bopPwg" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 Object bkey = p.reqBkey("bkey");
                 BTreeOrder order = ArcusParams.order(p);
@@ -113,7 +111,7 @@ public class BTreeOperations {
                 return bkey instanceof byte[] b ? pool.asyncBopFindPositionWithGet(key, b, order, count)
                                                 : pool.asyncBopFindPositionWithGet(key, (Long) bkey, order, count);
             });
-            case "asyncBopDelete" -> runner.run(op, p, () -> {
+            case "bopDelete" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 ElementFlagFilter filter = ArcusParams.filter(p);
                 boolean dropIfEmpty = p.optBoolean("dropIfEmpty", false);

@@ -77,13 +77,6 @@ input:focus, select:focus { outline: 2px solid rgba(36, 86, 214, 0.35); border-c
 
 .checkbox-label { flex-direction: row; align-items: center; gap: 6px; color: var(--text); }
 
-fieldset.front-cache {
-    border: 1px dashed var(--border);
-    border-radius: 6px;
-    padding: 10px 14px 4px;
-    margin: 0 0 14px;
-}
-
 .btn {
     display: inline-block;
     border: 1px solid transparent;
@@ -151,6 +144,17 @@ fieldset.front-cache {
     margin-bottom: 12px;
 }
 .op-form h3 { margin: 0 0 10px; font-size: 13px; font-family: var(--mono); }
+/* command group divider within a category tab */
+.op-group {
+    margin: 20px 0 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+.op-group:first-child { margin-top: 0; }
 .op-form .form-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); margin-bottom: 10px; }
 .op-form .checkbox-row { display: flex; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
 /* single/range mode toggle: hide the inactive group */
@@ -208,17 +212,25 @@ fieldset.front-cache {
 .value-field .vb-type { width: 140px; }
 .value-field .vb-body { display: flex; flex-direction: column; gap: 6px; }
 .value-field .vb-scalar { width: 100%; }
-.value-field textarea.vb-json {
+.value-field textarea.vb-json,
+.value-field textarea.vb-text {
     width: 100%;
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 7px 10px;
     font-family: var(--mono);
     font-size: 12px;
-    resize: vertical;
+    /* drag the bottom-right corner to expand and read long values */
+    resize: both;
+    min-height: 34px;
+    max-height: 60vh;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     color: var(--text);
 }
-.value-field textarea.vb-json:focus { outline: 2px solid rgba(36, 86, 214, 0.35); border-color: var(--primary); }
+.value-field textarea.vb-json:focus,
+.value-field textarea.vb-text:focus { outline: 2px solid rgba(36, 86, 214, 0.35); border-color: var(--primary); }
 .value-field .vb-remove {
     flex: 0 0 auto;
     border: 1px solid var(--border);
@@ -264,79 +276,24 @@ fieldset.front-cache {
 .value-type-field .vb-label { font-size: 12px; color: var(--muted); }
 .value-type-field .vb-type { width: 140px; }
 
-/* front cache status panel (right column, always visible when enabled) */
-.side-column { display: flex; flex-direction: column; gap: 20px; align-self: start; position: sticky; top: 16px; }
-.fc-panel .fc-head-controls { display: inline-flex; align-items: center; gap: 10px; float: right; }
-.fc-updated { font-size: 12px; color: var(--muted); font-weight: normal; }
-.fc-notice { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
-.fc-boxes { display: flex; flex-direction: column; gap: 10px; max-height: 40vh; overflow-y: auto; }
-.fc-box { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-.fc-box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.fc-box .fc-key { font-family: var(--mono); font-weight: 600; word-break: break-all; }
-.fc-box .fc-remove {
-    margin-left: auto;
-    border: 1px solid var(--border);
-    background: #fff;
-    border-radius: 6px;
-    width: 26px;
-    height: 26px;
-    cursor: pointer;
-    color: var(--danger);
-    flex: 0 0 auto;
-}
-.fc-box pre {
-    background: #f6f8fa;
-    border-radius: 6px;
-    padding: 8px 10px;
+/* incr/decr: item created when the key is absent (initial value + exptime + fixed String flags) */
+.new-data {
+    grid-column: 1 / -1;
+    min-width: 0;
     margin: 0;
-    overflow-x: auto;
-    font-family: var(--mono);
-    font-size: 12px;
-    white-space: pre-wrap;
-    word-break: break-all;
-}
-.result-badge.miss { background: #eceef1; color: var(--muted); }
-
-/* ---- load data generator ---- */
-.loadgen h3 { margin-top: 0; }
-.loadgen-help { color: var(--muted); font-size: 13px; margin: 4px 0 14px; }
-.loadgen-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-.loadgen-table th, .loadgen-table td {
     border: 1px solid var(--border);
-    padding: 6px 8px;
-    text-align: left;
-    font-size: 13px;
+    border-radius: 6px;
+    padding: 4px 12px 10px;
+    background: #fbfbfc;
 }
-.loadgen-table th { background: #f6f8fa; font-weight: 600; }
-.loadgen-table input[type="number"] { width: 90px; }
-.loadgen-estimate { margin: 12px 0; font-size: 14px; }
-.loadgen-estimate span { font-weight: 600; font-family: var(--mono); }
-.loadgen-actions { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.lg-job-status { font-size: 13px; color: var(--muted); }
-.loadgen-progress { display: flex; flex-direction: column; gap: 12px; }
-.lg-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
-.lg-bar-label { font-size: 12px; font-family: var(--mono); color: var(--text); }
-.lg-bar { background: #eceef1; border-radius: 6px; height: 12px; overflow: hidden; }
-.lg-bar-fill { background: var(--ok); height: 100%; transition: width 0.3s ease; }
-.lg-bar-fill.has-errors { background: var(--danger); }
+.new-data > legend { padding: 0 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.new-data .vb-label { font-size: 12px; color: var(--muted); }
+.new-data .vb-type { width: 140px; }
+.new-data-flags { display: flex; flex-direction: column; gap: 4px; }
 
-/* NULL toggle (key / mkey / prefix / keys / value) */
-.null-toggle-header { display: flex; align-items: center; gap: 8px; }
-.null-toggle-label {
-    display: inline-flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 3px;
-    font-size: 11px;
-    color: var(--danger, #a33);
-    white-space: nowrap;
-    cursor: pointer;
-}
-.null-toggle-label .null-toggle { accent-color: var(--danger, #a33); margin: 0; }
+.side-column { display: flex; flex-direction: column; gap: 20px; align-self: start; position: sticky; top: 16px; }
+
 .value-field .vb-header { display: flex; align-items: center; gap: 8px; }
-input.null-disabled,
-select.null-disabled,
-textarea.null-disabled { opacity: 0.4; }
 
 /* panel title row: heading + inline editable client name */
 .panel-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }

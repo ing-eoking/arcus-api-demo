@@ -14,7 +14,7 @@ const VB_SCALAR_TYPES = ['STRING', 'INTEGER', 'LONG', 'BOOLEAN', 'DOUBLE', 'DATE
 const VB_ALL_TYPES = [...VB_SCALAR_TYPES, 'BYTEARRAY', 'OTHERS'];
 
 function buildValueTypeField(field) {
-    field.appendChild(vbLabel(field.dataset.label || 'valueType'));
+    field.appendChild(vbLabel(field.dataset.label || 'flags(valueType)'));
     const select = document.createElement('select');
     select.name = field.dataset.name || 'valueType';
     select.className = 'vb-type';
@@ -30,26 +30,17 @@ function buildValueField(field) {
     field.appendChild(hiddenValue);
     field.appendChild(hiddenType);
 
-    const nullLabel = document.createElement('label');
-    nullLabel.className = 'null-toggle-label';
-    const nullBox = document.createElement('input');
-    nullBox.type = 'checkbox';
-    nullBox.className = 'null-toggle';
-    nullBox.name = 'value__null';
-    nullBox.value = 'true';
-    nullLabel.appendChild(nullBox);
-    nullLabel.appendChild(document.createTextNode('(NULL)'));
-
-    const header = document.createElement('div');
-    header.className = 'vb-header';
-    header.appendChild(vbLabel('value' + (required ? '' : ' (선택)')));
-    header.appendChild(nullLabel);
-    field.appendChild(header);
+    field.appendChild(vbLabel('flags(valueType)'));
 
     const typeSelect = document.createElement('select');
     typeSelect.className = 'vb-type';
     VB_ALL_TYPES.forEach(t => typeSelect.appendChild(vbOption(t, t)));
     field.appendChild(typeSelect);
+
+    const header = document.createElement('div');
+    header.className = 'vb-header';
+    header.appendChild(vbLabel('value' + (required ? '' : ' (선택)')));
+    field.appendChild(header);
 
     const body = document.createElement('div');
     body.className = 'vb-body';
@@ -62,16 +53,6 @@ function buildValueField(field) {
         if (e.target.classList.contains('vb-hex')) validateHex(e.target);
         if (e.target.classList.contains('vb-json')) validateJson(e.target);
         sync();
-    });
-
-    nullBox.addEventListener('change', () => {
-        const on = nullBox.checked;
-        // disabled 입력은 폼 전송에서 제외되므로 value/valueType가 빠지고 value__null만 전송된다
-        hiddenValue.disabled = on;
-        hiddenType.disabled = on;
-        typeSelect.disabled = on;
-        body.querySelectorAll('input, select, textarea, button').forEach(el => { el.disabled = on; });
-        field.classList.toggle('null-active', on);
     });
 
     renderBody(typeSelect.value, body, sync);
@@ -92,6 +73,14 @@ function renderBody(type, body, sync) {
         input.type = 'datetime-local';
         input.step = '1';
         body.appendChild(input);
+    } else if (type === 'STRING') {
+        // STRING can hold very large values, so use a resizable textarea
+        // (drag the bottom-right corner) instead of a single-line input.
+        const area = document.createElement('textarea');
+        area.className = 'vb-scalar vb-text';
+        area.rows = 2;
+        area.placeholder = 'string';
+        body.appendChild(area);
     } else if (VB_SCALAR_TYPES.includes(type)) {
         const input = document.createElement('input');
         input.className = 'vb-scalar';

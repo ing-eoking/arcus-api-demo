@@ -1,12 +1,12 @@
 /*
  * In insert/upsert forms, the "생성 시" collection attributes
- * (expireTime / maxCount / overflowAction / readable) apply only when the
+ * (expireTime / maxCount / overflowAction / unreadable) apply only when the
  * "없으면 생성" (createIfMissing) checkbox is on. Keep those fields disabled —
  * and thus excluded from the submitted FormData — until it is checked.
  * Scoped to forms that HAVE a createIfMissing box, so the standalone *Create
  * forms (same field names, no checkbox) are untouched.
  */
-const CREATE_ATTR_NAMES = ['expireTime', 'maxCount', 'overflowAction', 'readable'];
+const CREATE_ATTR_NAMES = ['expireTime', 'maxCount', 'overflowAction', 'unreadable'];
 
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('form.op-form input[name="createIfMissing"]').forEach(box => {

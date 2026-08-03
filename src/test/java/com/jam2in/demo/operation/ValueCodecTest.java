@@ -3,7 +3,6 @@ package com.jam2in.demo.operation;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
@@ -88,13 +87,6 @@ class ValueCodecTest {
     @Test
     void othersRejectsInvalidJson() {
         assertThrows(ParamException.class, () -> codec.parse(params("OTHERS", "not json")));
-    }
-
-    @Test
-    void returnsNullWhenValueExplicitlyNull() {
-        // required parse도 NULL 플래그면 예외 없이 null
-        assertNull(codec.parse(new Params(Map.of("valueType", "STRING"), Set.of("value"))));
-        assertNull(codec.parseOptional(new Params(Map.of(), Set.of("value"))));
     }
 
     @Test

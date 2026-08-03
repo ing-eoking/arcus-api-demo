@@ -18,28 +18,28 @@ public class MapOperations {
 
     public OperationResult execute(ArcusClientPool pool, String op, Params p) {
         return switch (op) {
-            case "asyncMopCreate" -> runner.run(op, p, () ->
+            case "mopCreate" -> runner.run(op, p, () ->
                     pool.asyncMopCreate(p.reqKey("key"), ArcusParams.valueType(p), ArcusParams.attributes(p)));
-            case "asyncMopInsert" -> runner.run(op, p, () ->
+            case "mopInsert" -> runner.run(op, p, () ->
                     pool.asyncMopInsert(p.reqKey("key"), p.reqRaw("mkey"), valueCodec.parse(p),
                             ArcusParams.attributesForCreate(p)));
-            case "asyncMopUpsert" -> runner.run(op, p, () ->
+            case "mopUpsert" -> runner.run(op, p, () ->
                     pool.asyncMopUpsert(p.reqKey("key"), p.reqRaw("mkey"), valueCodec.parse(p),
                             ArcusParams.attributesForCreate(p)));
-            case "asyncMopUpdate" -> runner.run(op, p, () ->
+            case "mopUpdate" -> runner.run(op, p, () ->
                     pool.asyncMopUpdate(p.reqKey("key"), p.reqRaw("mkey"), valueCodec.parse(p)));
-            case "asyncMopGet" -> runner.run(op, p, () -> {
+            case "mopGet" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 boolean withDelete = p.optBoolean("withDelete", false);
                 boolean dropIfEmpty = p.optBoolean("dropIfEmpty", false);
                 if (!p.has("mkey")) {
                     return pool.asyncMopGet(key, withDelete, dropIfEmpty);
                 }
-                List<String> mkeys = p.reqRawList("mkey");
+                List<String> mkeys = p.reqRawSpaceList("mkey");
                 return mkeys.size() > 1 ? pool.asyncMopGet(key, mkeys, withDelete, dropIfEmpty)
                                         : pool.asyncMopGet(key, mkeys.get(0), withDelete, dropIfEmpty);
             });
-            case "asyncMopDelete" -> runner.run(op, p, () -> {
+            case "mopDelete" -> runner.run(op, p, () -> {
                 String key = p.reqKey("key");
                 boolean dropIfEmpty = p.optBoolean("dropIfEmpty", false);
                 return p.has("mkey") ? pool.asyncMopDelete(key, p.reqRaw("mkey"), dropIfEmpty)

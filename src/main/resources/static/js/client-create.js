@@ -34,6 +34,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// SASL "사용 안 함"(NONE) 선택 시 아이디/비밀번호 입력을 비활성화한다.
+// 비활성 입력은 폼 전송에서 제외되므로 인증 미사용 의도와도 일치한다.
+document.addEventListener('DOMContentLoaded', () => {
+    const sasl = document.getElementById('saslMechanism');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    if (!sasl || !username || !password) return;
+
+    const sync = () => {
+        const disabled = sasl.value === 'NONE';
+        [username, password].forEach((el) => {
+            el.disabled = disabled;
+            el.closest('label')?.classList.toggle('attr-disabled', disabled);
+        });
+    };
+
+    sasl.addEventListener('change', sync);
+    sync();
+});
+
 // Collect ids (= names) of already-created clients rendered on the page.
 function existingNames() {
     return new Set(

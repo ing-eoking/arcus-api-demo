@@ -1,9 +1,7 @@
 package com.jam2in.demo.operation;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
@@ -118,47 +116,15 @@ class ParamsTest {
     }
 
     @Test
-    void fromFormSplitsNullCompanionKeys() {
-        Params p = Params.fromForm(new HashMap<>(Map.of("key__null", "true", "value", "v")));
-        assertTrue(p.isNull("key"));
-        assertFalse(p.isNull("value"));
-        // companion 키는 raw에서 제거되어 일반 필드로 노출되지 않는다
-        assertFalse(p.isNull("key__null"));
-        assertEquals("v", p.reqRaw("value"));
-    }
-
-    @Test
-    void isNullFieldCountsAsPresent() {
-        Params p = new Params(Map.of(), Set.of("key"));
-        assertTrue(p.present("key"));
-        assertTrue(p.isNull("key"));
-        // 일반 absent 필드는 여전히 present=false
-        assertFalse(p.present("mkey"));
-    }
-
-    @Test
-    void reqRawReturnsNullOnlyWhenExplicitlyNull() {
-        assertNull(new Params(Map.of(), Set.of("value")).reqRaw("value"));
-        // 빈 문자열은 여전히 "" (null 아님)
+    void reqRawReturnsEmptyForBlankOrAbsent() {
+        // 빈 문자열은 그대로 ""
         assertEquals("", params(Map.of("value", "")).reqRaw("value"));
-        // absent는 여전히 "" (기존 verbatim 규약)
+        // absent도 "" (verbatim 규약, null 아님)
         assertEquals("", params(Map.of()).reqRaw("value"));
     }
 
     @Test
-    void reqKeyReturnsNullWhenExplicitlyNull() {
-        assertNull(new Params(Map.of(), Set.of("key")).reqKey("key"));
-    }
-
-    @Test
-    void reqRawPresentReturnsNullWhenExplicitlyNull() {
-        assertNull(new Params(Map.of(), Set.of("prefix")).reqRawPresent("prefix"));
-    }
-
-    @Test
-    void reqRawListReturnsNullWhenExplicitlyNull() {
-        assertNull(new Params(Map.of(), Set.of("keys")).reqRawList("keys"));
-        // absent는 여전히 빈 리스트
+    void reqRawListReturnsEmptyListWhenAbsent() {
         assertEquals(List.of(), params(Map.of()).reqRawList("keys"));
     }
 
@@ -170,5 +136,16 @@ class ParamsTest {
         assertEquals(List.of(" ", " "), params(Map.of("keys", " , ")).reqRawList("keys"));
         // absent field -> empty list so the client reports "Key list is empty."
         assertEquals(List.of(), params(Map.of()).reqRawList("keys"));
+    }
+
+    @Test
+    void reqRawSpaceListSplitsOnWhitespaceDroppingEmpties() {
+        // any run of whitespace separates keys; leading/trailing spaces are ignored
+        assertEquals(List.of("k1", "k2", "k3"),
+                params(Map.of("keys", "  k1   k2\tk3 ")).reqRawSpaceList("keys"));
+        assertEquals(List.of("k1"), params(Map.of("keys", "k1")).reqRawSpaceList("keys"));
+        // blank or absent -> empty list so the client reports "Key list is empty."
+        assertEquals(List.of(), params(Map.of("keys", "   ")).reqRawSpaceList("keys"));
+        assertEquals(List.of(), params(Map.of()).reqRawSpaceList("keys"));
     }
 }

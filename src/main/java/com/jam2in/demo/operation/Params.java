@@ -2,11 +2,9 @@ package com.jam2in.demo.operation;
 
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Wraps raw form parameters and parses them into the types Arcus APIs require.
@@ -15,39 +13,13 @@ import java.util.Set;
 public class Params {
 
     private final Map<String, String> raw;
-    private final Set<String> nullFields;
 
     public Params(Map<String, String> raw) {
-        this(raw, Set.of());
-    }
-
-    public Params(Map<String, String> raw, Set<String> nullFields) {
         this.raw = raw;
-        this.nullFields = nullFields;
     }
 
-    /**
-     * Splits companion "&lt;name&gt;__null" keys out of the submitted form: their mere
-     * presence marks &lt;name&gt; as an explicit NULL, distinct from a blank ("") value.
-     * The companion keys are removed from the raw map so they never surface as fields.
-     */
     public static Params fromForm(Map<String, String> form) {
-        Map<String, String> raw = new HashMap<>();
-        Set<String> nullFields = new HashSet<>();
-        for (Map.Entry<String, String> e : form.entrySet()) {
-            String name = e.getKey();
-            if (name.endsWith("__null")) {
-                nullFields.add(name.substring(0, name.length() - "__null".length()));
-            } else {
-                raw.put(name, e.getValue());
-            }
-        }
-        return new Params(raw, nullFields);
-    }
-
-    /** True when the user explicitly marked this field as NULL via its companion toggle. */
-    public boolean isNull(String name) {
-        return nullFields.contains(name);
+        return new Params(new HashMap<>(form));
     }
 
     public boolean has(String name) {
@@ -62,7 +34,7 @@ public class Params {
      * as present and reaches Arcus verbatim.
      */
     public boolean present(String name) {
-        return raw.get(name) != null || isNull(name);
+        return raw.get(name) != null;
     }
 
     public String reqString(String name) {
@@ -94,9 +66,6 @@ public class Params {
      * the error (e.g. empty mkey) instead of the demo throwing.
      */
     public String reqRaw(String name) {
-        if (isNull(name)) {
-            return null;
-        }
         String v = raw.get(name);
         return v == null ? "" : v;
     }
@@ -107,9 +76,6 @@ public class Params {
      * value must NOT silently become "" and hit the wrong target.
      */
     public String reqRawPresent(String name) {
-        if (isNull(name)) {
-            return null;
-        }
         if (!present(name)) {
             throw new ParamException("required parameter missing: '" + name + "'");
         }
@@ -123,14 +89,26 @@ public class Params {
      * list so the client reports it (e.g. "Key list is empty.").
      */
     public List<String> reqRawList(String name) {
-        if (isNull(name)) {
-            return null;
-        }
         String v = raw.get(name);
         if (v == null || v.isEmpty()) {
             return List.of();
         }
         return List.of(v.split(",", -1));
+    }
+
+    /**
+     * Whitespace-separated key list: split on any run of whitespace, dropping empty
+     * tokens. Used by the multi-key inputs (mget / mgets / bop mget / bop smget) where
+     * keys are entered space-separated (memcached keys can't contain whitespace anyway).
+     * An absent OR blank field yields an empty list so the client reports it
+     * (e.g. "Key list is empty.").
+     */
+    public List<String> reqRawSpaceList(String name) {
+        String v = raw.get(name);
+        if (v == null || v.isBlank()) {
+            return List.of();
+        }
+        return List.of(v.trim().split("\\s+"));
     }
 
     public int reqInt(String name) {

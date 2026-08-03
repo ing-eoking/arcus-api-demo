@@ -14,7 +14,7 @@ public final class ArcusParams {
     private ArcusParams() {
     }
 
-    /** Reads optional expireTime / maxCount / overflowAction / readable fields. */
+    /** Reads optional expireTime / maxCount / overflowAction / unreadable(or readable) fields. */
     public static CollectionAttributes attributes(Params p) {
         CollectionAttributes attrs = new CollectionAttributes();
         Integer expireTime = p.optInt("expireTime", null);
@@ -28,7 +28,11 @@ public final class ArcusParams {
         if (p.has("overflowAction")) {
             attrs.setOverflowAction(overflowAction(p.reqString("overflowAction")));
         }
-        if (p.has("readable")) {
+        // create/insert forms send an "unreadable" checkbox (checked => readable=false);
+        // setattr still sends an explicit "readable" select (true/false/변경 없음).
+        if (p.has("unreadable")) {
+            attrs.setReadable(!p.optBoolean("unreadable", false));
+        } else if (p.has("readable")) {
             attrs.setReadable(p.optBoolean("readable", true));
         }
         return attrs;

@@ -14,10 +14,10 @@ public class AttributeOperations {
 
     public OperationResult execute(ArcusClientPool pool, String op, Params p) {
         return switch (op) {
-            case "asyncGetAttr" -> runner.run(op, p, () -> pool.asyncGetAttr(p.reqKey("key")));
-            case "asyncSetAttr" -> runner.run(op, p, () ->
+            case "getattr" -> runner.run(op, p, () -> pool.asyncGetAttr(p.reqKey("key")));
+            case "setattr" -> runner.run(op, p, () ->
                     pool.asyncSetAttr(p.reqKey("key"), ArcusParams.attributes(p)));
-            case "flush" -> runner.run(op, p, () -> {
+            case "flush_prefix" -> runner.run(op, p, () -> {
                 String prefix = p.reqRawPresent("prefix");
                 Integer delay = p.optInt("delay", null);
                 return delay != null ? pool.flush(prefix, delay) : pool.flush(prefix);

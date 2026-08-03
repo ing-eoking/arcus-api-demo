@@ -38,8 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderResult({operation: form.dataset.op, success: false, error: String(err), elapsedMs: 0});
             } finally {
                 button.disabled = false;
-                // let the front cache panel refresh (only when an op is actually sent)
-                document.dispatchEvent(new Event('arcus:op'));
             }
         });
     });

@@ -4,6 +4,7 @@ import net.spy.memcached.ArcusClient;
 import net.spy.memcached.ArcusClientPool;
 import net.spy.memcached.ConnectionFactoryBuilder;
 import net.spy.memcached.auth.AuthDescriptor;
+import net.spy.memcached.transcoders.SerializingTranscoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -17,10 +18,11 @@ public class DefaultArcusPoolFactory implements ArcusPoolFactory {
             default -> cfb.setAuthDescriptor(
                     AuthDescriptor.scramSha256(config.getUsername(), config.getPassword()));
         }
-        if (config.isFrontCacheEnabled()) {
-            cfb.setMaxFrontCacheElements(config.getFrontCacheMaxElements());
-            cfb.setFrontCacheExpireTime(config.getFrontCacheExpireTime());
-        }
+        // Disable value compression: the threshold is the only gate
+        // (data.length > threshold), so Integer.MAX_VALUE means no value ever qualifies.
+        SerializingTranscoder transcoder = new SerializingTranscoder();
+        transcoder.setCompressionThreshold(Integer.MAX_VALUE);
+        cfb.setTranscoder(transcoder);
         return ArcusClient.createArcusClientPool(
                 config.getZkAddress(), config.getServiceCode(), cfb, config.getPoolSize());
     }

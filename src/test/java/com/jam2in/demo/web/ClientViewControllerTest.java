@@ -32,7 +32,6 @@ class ClientViewControllerTest {
             config.setServiceCode("test");
             config.setUsername("user");
             config.setPassword("pass");
-            config.setFrontCacheEnabled(true);
             registry.create(config); // -> id "test-1" (name is the id)
             return registry;
         }
@@ -54,26 +53,14 @@ class ClientViewControllerTest {
         mockMvc.perform(get("/clients/test-1"))
                 .andExpect(status().isOk())
                 // one op per category proves each fragment renders
-                .andExpect(content().string(containsString("data-op=\"asyncGetAndTouch\"")))
-                .andExpect(content().string(containsString("data-op=\"asyncLopCreate\"")))
-                .andExpect(content().string(containsString("data-op=\"asyncSopExist\"")))
-                .andExpect(content().string(containsString("data-op=\"asyncMopUpdate\"")))
-                .andExpect(content().string(containsString("data-op=\"asyncBopUpsert\"")))
-                .andExpect(content().string(containsString("data-op=\"flush\"")))
-                // load-data generator tab
-                .andExpect(content().string(containsString("data-tab=\"loadgen\"")))
-                .andExpect(content().string(containsString("id=\"lg-start\"")))
+                .andExpect(content().string(containsString("data-op=\"gat\"")))
+                .andExpect(content().string(containsString("data-op=\"lopCreate\"")))
+                .andExpect(content().string(containsString("data-op=\"sopExist\"")))
+                .andExpect(content().string(containsString("data-op=\"mopUpdate\"")))
+                .andExpect(content().string(containsString("data-op=\"bopUpsert\"")))
+                .andExpect(content().string(containsString("data-op=\"flush_prefix\"")))
                 // front cache is no longer a tab
                 .andExpect(content().string(not(containsString("data-tab=\"fc\""))));
-    }
-
-    @Test
-    void detailPageShowsFrontCachePanelWhenEnabled() throws Exception {
-        mockMvc.perform(get("/clients/test-1"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("class=\"panel fc-panel\"")))
-                .andExpect(content().string(containsString("id=\"fc-boxes\"")))
-                .andExpect(content().string(containsString("js/front-cache.js")));
     }
 
     @Test

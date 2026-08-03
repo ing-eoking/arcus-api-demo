@@ -6,7 +6,6 @@ import com.jam2in.demo.client.ArcusClientRegistry;
 import com.jam2in.demo.client.ManagedArcusClient;
 import com.jam2in.demo.operation.AttributeOperations;
 import com.jam2in.demo.operation.BTreeOperations;
-import com.jam2in.demo.operation.FrontCacheOperations;
 import com.jam2in.demo.operation.KeyValueOperations;
 import com.jam2in.demo.operation.ListOperations;
 import com.jam2in.demo.operation.MapOperations;
@@ -31,7 +30,6 @@ public class OperationController {
     private final MapOperations mapOperations;
     private final BTreeOperations bTreeOperations;
     private final AttributeOperations attributeOperations;
-    private final FrontCacheOperations frontCacheOperations;
 
     public OperationController(ArcusClientRegistry registry,
                                KeyValueOperations keyValueOperations,
@@ -39,8 +37,7 @@ public class OperationController {
                                SetOperations setOperations,
                                MapOperations mapOperations,
                                BTreeOperations bTreeOperations,
-                               AttributeOperations attributeOperations,
-                               FrontCacheOperations frontCacheOperations) {
+                               AttributeOperations attributeOperations) {
         this.registry = registry;
         this.keyValueOperations = keyValueOperations;
         this.listOperations = listOperations;
@@ -48,7 +45,6 @@ public class OperationController {
         this.mapOperations = mapOperations;
         this.bTreeOperations = bTreeOperations;
         this.attributeOperations = attributeOperations;
-        this.frontCacheOperations = frontCacheOperations;
     }
 
     @PostMapping("/{category}/{op}")
@@ -69,7 +65,6 @@ public class OperationController {
                 case "map" -> mapOperations.execute(client.getPool(), op, params);
                 case "btree" -> bTreeOperations.execute(client.getPool(), op, params);
                 case "attr" -> attributeOperations.execute(client.getPool(), op, params);
-                case "fc" -> frontCacheOperations.execute(client.getPool(), op, params);
                 default -> OperationResult.fail(op, "unknown category: " + category, 0);
             };
         } catch (ParamException e) {
